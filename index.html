@@ -174,6 +174,36 @@ body[data-light=yes] #nextQuote{background:#fff;color:#17354a;border-color:#c9d8
 
 /* V RISE Physics classroom visual identity */
 .physics-hero{position:relative;overflow:hidden;padding:clamp(24px,5vw,42px);border-radius:26px;background:radial-gradient(circle at 88% 20%,#7ce9d222,transparent 28%),linear-gradient(125deg,#073d49,#17466b 55%,#282d60);border:1px solid #4c8b9b;box-shadow:0 22px 55px #0004}.physics-hero:after{content:"⚛";position:absolute;right:12px;bottom:-32px;font-size:155px;color:#ffffff0d;pointer-events:none}.physics-hero h1{position:relative;max-width:570px;font-size:clamp(30px,7vw,49px);line-height:1.08;letter-spacing:-1.5px;margin:14px 0}.physics-hero p{position:relative;max-width:560px;color:#d3e6f4;font-size:14px}.physics-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.physics-tags span{padding:7px 11px;border-radius:30px;background:#ffffff12;border:1px solid #ffffff25;font-size:11px}.physics-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.physics-action{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;padding:13px;border-radius:17px;border:1px solid var(--line);background:linear-gradient(145deg,var(--panel2),var(--panel));color:var(--text)}.physics-action>b{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#ffffff12;font-size:21px}.physics-action span{min-width:0;flex:1}.physics-action strong,.physics-action small{display:block}.physics-action strong{font-size:12px}.physics-action small{font-size:10px;color:var(--muted);margin-top:3px}.physics-action i{font-style:normal;color:var(--green)}.formula-list details{padding:14px 16px;margin:9px 0;border-radius:15px;border:1px solid var(--line);background:var(--panel)}.formula-list summary{cursor:pointer;font-weight:800;font-size:13px}.formula-list .formula{display:inline-block;margin:10px 5px 2px 0}.solver-card label{margin-top:12px}.solver-answer{padding:13px;border-radius:13px;background:#0b302d;color:#9bf3d4;font-weight:850}.solver-card button{margin-top:13px}@media(min-width:700px){.physics-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* V RISE coaching-style vertical home feed */
+#home .grid{display:flex;flex-direction:column;gap:13px}
+#home .grid .tile{width:100%;min-height:94px;display:grid;grid-template-columns:58px minmax(0,1fr) 22px;align-items:center;justify-content:stretch;gap:14px;padding:15px 17px;text-align:left;border-radius:19px;background:linear-gradient(105deg,#172d48,#101d31 72%);border:1px solid #314b69;box-shadow:0 10px 25px #0003}
+#home .grid .tile:after{content:"›";grid-column:3;grid-row:1;color:#82efc8;font-size:28px;font-weight:500;align-self:center}
+#home .grid .tile span{grid-column:1;grid-row:1;width:54px;height:54px;border-radius:17px;font-size:27px}
+#home .grid .tile div{grid-column:2;grid-row:1;min-width:0}
+#home .grid .tile b{font-size:15px}
+#home .grid .tile small{font-size:12px;margin-top:5px}
+#home .grid .tile:active{transform:scale(.99);border-color:#72efc3}
+.physics-roadmap{padding:17px}
+.physics-roadmap-item{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.physics-roadmap-item:last-child{border-bottom:0}
+.physics-roadmap-item input{width:20px;height:20px;accent-color:var(--green);flex:0 0 auto}
+.physics-roadmap-item span{flex:1;font-weight:750;font-size:14px}
+.physics-roadmap-item small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.physics-progress{margin-top:15px;padding:13px;background:#0a1929;border-radius:14px}
+.physics-progress b{font-size:22px}.physics-progress small{color:var(--muted);margin-left:5px}
+.physics-progress-track{height:9px;border-radius:20px;background:#263a51;overflow:hidden;margin-top:9px}
+.physics-progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#54d9ad,#8bc7ff);border-radius:20px;transition:width .2s}
+.physics-quiz-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#8df0c9;font-size:11px;font-weight:900;letter-spacing:1px}
+.physics-quiz-head small{color:var(--muted);letter-spacing:0;font-weight:500}
+.physics-question{padding:15px 0;border-bottom:1px solid var(--line)}
+.physics-question b{display:block;margin-bottom:7px}
+.physics-question label{display:flex;align-items:center;gap:9px;padding:6px 3px;margin:2px 0;font-weight:500;color:var(--text)}
+.physics-question input{accent-color:var(--green);width:17px;height:17px}
+.physics-quiz-result{margin:12px 0 0;padding:12px;border-radius:12px;background:#0b2b2b;color:#bfffe7}
+.physics-tool-list{display:flex;flex-direction:column;gap:10px}
+@media(min-width:680px){#home .grid{display:flex;flex-direction:column;max-width:850px}#home .grid .tile{min-height:100px}.physics-tool-list{max-width:850px}}
+
 </style></head><body><div class="wrap">
 <header><div class="brand">🚀 V RISE<small>LEARN • PRACTISE • RISE</small></div><button class="btn" id="theme">☼ Theme</button></header>
 <main id="home"><section class="hero" id="homeHero"><div class="hero-kicker"><span class="live-dot"></span> YOUR SPACE TO GROW</div><h1 id="welcome">Welcome, achiever! 👋</h1><p class="hero-copy">Small steps every day. Stronger concepts, better habits and a future you build yourself.</p><div class="hero-actions"><button class="btn hero-cta" data-page="subjects">Start learning <span>↗</span></button><button class="btn hero-secondary" data-page="planner">Plan my day</button></div><div class="hero-foot"><span>📚 Learn at your pace</span><span>🌱 Progress over perfection</span></div></section>
@@ -256,6 +286,29 @@ body[data-light=yes] #nextQuote{background:#fff;color:#17354a;border-color:#c9d8
 </div>
 <h2 class="section">Quick numerical solver</h2>
 <div class="card solver-card"><p class="muted">Calculate force using Newton’s second law: F = m × a.</p><label for="plMass">Mass (kg)</label><input class="field" id="plMass" type="number" min="0" step="any" placeholder="e.g. 5"><label for="plAccel">Acceleration (m/s²)</label><input class="field" id="plAccel" type="number" step="any" placeholder="e.g. 2"><button class="btn pw-primary" id="plSolve">Calculate force</button><p id="plAnswer" class="solver-answer" aria-live="polite">Your answer will appear here.</p></div>
+
+<h2 class="section">Your Physics chapter roadmap</h2>
+<div class="card physics-roadmap">
+ <p class="muted">Follow a simple Learn → Practise → Revise path. Tick a chapter when you finish it; your progress is saved on this device.</p>
+ <div id="physicsChapterList"></div>
+ <div class="physics-progress"><div><b id="physicsDoneCount">0/8</b><small> chapters completed</small></div><div class="physics-progress-track"><span id="physicsProgressFill"></span></div></div>
+</div>
+<h2 class="section">Daily Physics practice</h2>
+<div class="card physics-quiz">
+ <div class="physics-quiz-head"><span>⚡ QUICK CONCEPT CHECK</span><small>3 questions · instant score</small></div>
+ <div class="physics-question"><b>1. The SI unit of force is:</b><label><input type="radio" name="vrp1" value="a"> Joule</label><label><input type="radio" name="vrp1" value="b"> Newton</label><label><input type="radio" name="vrp1" value="c"> Watt</label></div>
+ <div class="physics-question"><b>2. If velocity is constant, acceleration is:</b><label><input type="radio" name="vrp2" value="a"> Zero</label><label><input type="radio" name="vrp2" value="b"> Increasing</label><label><input type="radio" name="vrp2" value="c"> Negative always</label></div>
+ <div class="physics-question"><b>3. Which quantity is a scalar?</b><label><input type="radio" name="vrp3" value="a"> Displacement</label><label><input type="radio" name="vrp3" value="b"> Velocity</label><label><input type="radio" name="vrp3" value="c"> Speed</label></div>
+ <button class="btn pw-primary" id="physicsQuizSubmit">Check my answers</button>
+ <p id="physicsQuizResult" class="physics-quiz-result" aria-live="polite">Choose one answer for each question to see your score.</p>
+</div>
+<h2 class="section">Physics study toolkit</h2>
+<div class="physics-tool-list">
+ <button class="physics-action" data-page="notes"><b>📝</b><span><strong>My Physics notes</strong><small>Keep key concepts and revision points together</small></span><i>↗</i></button>
+ <button class="physics-action" data-page="flashcards"><b>🧠</b><span><strong>Formula flashcards</strong><small>Recall important equations actively</small></span><i>↗</i></button>
+ <button class="physics-action" data-page="papers"><b>📄</b><span><strong>Previous & practice papers</strong><small>Prepare with exam-style questions</small></span><i>↗</i></button>
+</div>
+
 <div class="card"><b>📌 Keep learning honestly</b><p class="muted">This formula book and solver work offline in your app. Teacher videos and live classes need real authorised video links or a connected teaching service; this page does not pretend to stream classes.</p></div>
 </section>
 <section class="page" id="academy">
@@ -442,4 +495,43 @@ if('serviceWorker' in navigator && location.protocol==='https:'){window.addEvent
 
 /* Physics Lab calculator */
 (()=>{const b=document.getElementById('plSolve');if(!b)return;b.onclick=()=>{const m=document.getElementById('plMass').value,a=document.getElementById('plAccel').value,out=document.getElementById('plAnswer');if(m===''||a===''||Number(m)<0||!Number.isFinite(Number(m)*Number(a))){out.textContent='Enter a valid mass and acceleration.';return}out.textContent='F = m × a = '+m+' × '+a+' = '+(Number(m)*Number(a))+' N'}})();
+
+/* V RISE Physics chapter progress and instant concept quiz */
+(()=>{
+ const root=document.getElementById('physicsChapterList');if(!root)return;
+ const topics=[
+  ['Units & Measurements','Dimensions, errors and significant figures'],
+  ['Motion in a Straight Line','Displacement, velocity and acceleration'],
+  ['Laws of Motion','Newton’s laws, friction and momentum'],
+  ['Work, Energy & Power','Work-energy theorem and conservation'],
+  ['Gravitation','Universal law and acceleration due to gravity'],
+  ['Thermal Physics','Heat, temperature and thermodynamics'],
+  ['Electricity','Current, resistance and Ohm’s law'],
+  ['Waves & Optics','Wave motion, reflection and refraction']
+ ];
+ const key='v-rise-physics-chapters-v1';let done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+ const render=()=>{
+  root.replaceChildren();
+  topics.forEach(([name,desc],i)=>{
+   const row=document.createElement('label');row.className='physics-roadmap-item';
+   const check=document.createElement('input');check.type='checkbox';check.checked=!!done[i];check.setAttribute('aria-label','Mark '+name+' complete');
+   check.onchange=()=>{done[i]=check.checked;try{localStorage.setItem(key,JSON.stringify(done))}catch{};render()};
+   const text=document.createElement('span');text.textContent=name;
+   const small=document.createElement('small');small.textContent=desc;text.append(small);
+   row.append(check,text);root.append(row);
+  });
+  const count=topics.filter((_,i)=>done[i]).length;
+  document.getElementById('physicsDoneCount').textContent=count+'/'+topics.length;
+  document.getElementById('physicsProgressFill').style.width=(count/topics.length*100)+'%';
+ };
+ render();
+ const submit=document.getElementById('physicsQuizSubmit');
+ submit.addEventListener('click',()=>{
+  const answers=['b','a','c'];let score=0,missing=0;
+  answers.forEach((answer,i)=>{const picked=document.querySelector('input[name="vrp'+(i+1)+'"]:checked');if(!picked)missing++;else if(picked.value===answer)score++});
+  const out=document.getElementById('physicsQuizResult');
+  out.textContent=missing?'Please answer all '+answers.length+' questions. You have '+missing+' left.':'Your score: '+score+'/'+answers.length+'. '+(score===3?'Excellent! Concepts are looking strong.':score===2?'Good effort. Review the explanation in your notes and try again.':'Keep practising. Revise the basics and attempt once more.');
+ });
+})();
+
 </script></body></html>
