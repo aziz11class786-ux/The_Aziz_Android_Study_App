@@ -1,4 +1,4 @@
-# ICGC Universe — AI lecture server setup
+# V RISE — AI lecture server setup
 
 The website now contains an AI Lecture Studio for Class 11 and 12: Physics, Chemistry, Biology, English, Physical Education and Mathematics. The browser app does **not** contain an AI secret. Real generation requires deploying the Worker below and configuring an API key.
 
@@ -11,7 +11,7 @@ The website now contains an AI Lecture Studio for Class 11 and 12: Physics, Chem
    - Variable: `APP_ORIGIN` — the exact public website origin, for example `https://YOUR-USERNAME.github.io` (no path or trailing slash). Set the exact origin shown in the browser address bar.
    - Optional variable: `OPENAI_MODEL` — defaults to `gpt-6.3-astra` (a supported model; check current model availability before changing it).
 4. Redeploy the Worker after setting variables. The endpoint is `https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev/api/lesson`.
-5. Open ICGC Universe → AI Lecture Studio. Paste the endpoint URL and save it.
+5. Open V RISE → AI Lecture Studio. Paste the endpoint URL and save it.
 
 ## Important
 
