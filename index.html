@@ -55,6 +55,97 @@ header{padding:10px 2px 20px}
 .feedhero{border:1px solid #365b7c;background:linear-gradient(120deg,#15434d,#25365f);border-radius:20px}
 @media(min-width:680px){.wrap{padding:22px 24px 38px}#homeHero{padding:38px 36px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stats{max-width:620px}.tile{min-height:145px}.section{font-size:19px}}
 @media(max-width:380px){#homeHero{padding:21px 17px}.hero-foot{gap:8px}.stat{padding:11px 8px}.stat b{font-size:21px}.tile{min-height:120px}}
+
+/* V RISE design system refresh — polished, responsive and accessible */
+:root{--bg:#07111f;--panel:#101e31;--panel2:#172a43;--text:#f4f8ff;--muted:#a9bad0;--line:#2a405d;--green:#72efc3;--blue:#91c7ff;--shadow:0 16px 40px #02081755;--radius:22px}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{min-height:100vh;background:radial-gradient(900px 500px at 0% -10%,#16445466,transparent 65%),radial-gradient(700px 420px at 100% 5%,#33316b44,transparent 65%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.58}
+.wrap{width:min(100% - 28px,1120px);padding:14px 0 112px}
+header{position:sticky;top:0;z-index:20;margin:0 -14px;padding:12px 14px 15px;background:#07111fe8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0d}
+.brand{font-size:22px;font-weight:950;letter-spacing:1.3px}
+.brand small{font-size:9px;letter-spacing:2.5px;color:#9db3ca}
+#theme{border-radius:99px;padding:9px 15px;background:#172a43;border-color:#34516f}
+.hero,#homeHero{isolation:isolate}
+#homeHero{min-height:255px;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,44px);border-radius:28px;background:linear-gradient(118deg,#0d4848 0%,#17415c 48%,#34346c 100%);border:1px solid #5b9c9b66;box-shadow:0 24px 65px #0005}
+#homeHero:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;border:1px solid #ffffff18;border-radius:50%;right:-72px;bottom:-130px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff05}
+#homeHero h1{font-size:clamp(31px,7vw,53px);line-height:1.08;letter-spacing:-1.8px;max-width:680px}
+#homeHero .hero-copy{font-size:clamp(14px,2vw,17px);max-width:560px;color:#d6e9f3}
+.hero-actions .btn{min-height:46px;padding:11px 18px}
+.hero-cta{box-shadow:0 8px 24px #50dca744}
+.section{display:flex;align-items:center;gap:10px;margin:30px 2px 13px;font-size:18px;font-weight:850;letter-spacing:-.25px}
+.section:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+.stats{gap:11px}
+.stat{position:relative;overflow:hidden;min-height:94px;padding:15px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--panel2),var(--panel));box-shadow:0 8px 22px #0002}
+.stat:after{content:"";position:absolute;width:70px;height:70px;right:-25px;bottom:-35px;border-radius:50%;background:#73e9c21a}
+.stat b{font-size:clamp(22px,5vw,29px);font-weight:900;letter-spacing:-1px}
+.stat small{font-size:11px;letter-spacing:.15px}
+.grid{gap:12px}
+.tile{position:relative;min-height:145px;justify-content:flex-start;align-items:flex-start;gap:12px;padding:16px;border-radius:20px;background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:0 8px 22px #0002;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.tile span{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:linear-gradient(145deg,#ffffff1b,#ffffff08);border:1px solid #ffffff12;font-size:24px}
+.tile b{display:block;font-size:14px;font-weight:850;line-height:1.35}
+.tile small{font-size:11px;line-height:1.5;color:var(--muted)}
+@media(hover:hover){.tile:hover{transform:translateY(-3px);border-color:#5a8c9a;box-shadow:0 15px 30px #0003}}
+button{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #72efc3!important;outline-offset:3px}
+.btn{min-height:42px;padding:9px 14px;font-weight:700;background:var(--panel2);border:1px solid var(--line);box-shadow:0 3px 10px #0001}
+.primary{background:linear-gradient(110deg,#72efc3,#4bd7bd);color:#06271f;border:0;box-shadow:0 7px 18px #49d9b52e}
+.card,.post{padding:18px;border-radius:21px;background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:0 10px 26px #0002}
+.feature-grid{gap:12px}
+.feature-card{padding:16px;border-radius:19px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:0 8px 20px #0002}
+.feature-card h3{font-size:15px;font-weight:850}
+.feedhero{padding:22px;border-radius:23px;box-shadow:var(--shadow)}
+.feedhero h1{font-size:clamp(26px,6vw,40px);line-height:1.13;letter-spacing:-1px}
+.socialbar{scrollbar-width:none}
+.socialbar::-webkit-scrollbar{display:none}
+.pill{padding:9px 15px;border-radius:99px;font-weight:700}
+.pill.active{background:var(--green);border-color:var(--green);color:#06271f}
+.field,.feature-input{min-height:44px;padding:11px 13px;background:#081526;border:1px solid #344d6c;border-radius:13px;color:var(--text)}
+textarea.field,textarea.feature-input{min-height:100px;resize:vertical}
+label{display:block;margin:10px 0 5px;font-size:13px;font-weight:750;color:var(--muted)}
+.subject{padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);margin:10px 0}
+.subject summary{padding:2px 0;font-size:15px}
+.task{gap:12px;padding:12px 4px}
+.task input[type=checkbox],.quiz input{width:18px;height:18px;accent-color:var(--green)}
+.note{border-left-color:var(--green);border-radius:0 13px 13px 0;background:#10332e}
+.formula{margin:6px 0;border:1px solid #284c5a}
+.strict-card{padding:19px;border-radius:23px;background:linear-gradient(125deg,#073b36,#102d43 65%,#1a2c49);box-shadow:0 14px 34px #0003}
+.strict-switch{flex:0 0 58px}
+.clock{font-weight:900;letter-spacing:2px}
+.nav{z-index:50;justify-content:space-around;gap:4px;padding:9px max(8px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#081321ed;backdrop-filter:blur(22px);border-top:1px solid #ffffff16;box-shadow:0 -12px 35px #0003}
+.nav button{flex:1;min-height:48px;border-radius:14px;font-size:10px;font-weight:750;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.nav button b{font-size:21px;line-height:1.2}
+.nav button.active{background:#72efc31b;color:#72efc3}
+.page.active{animation:riseIn .24s ease both}
+@keyframes riseIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+footer{opacity:.75}
+@media(min-width:680px){
+ .wrap{width:min(100% - 48px,1120px);padding:18px 0 36px}
+ header{margin:0;padding:12px 0 18px;background:transparent;backdrop-filter:none;border-bottom:0}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+ .stats{max-width:760px;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .stat{min-height:108px;padding:18px}
+ .tile{min-height:158px;padding:18px}
+ .nav{display:none}
+ .card{padding:22px}
+}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#homeHero{min-height:300px}}
+@media(max-width:390px){.wrap{width:calc(100% - 20px)}.stats{gap:6px}.stat{padding:11px 8px;min-height:82px}.stat b{font-size:21px}.stat small{font-size:10px}.tile{min-height:132px;padding:13px}.nav button{font-size:9px}}
+/* Keep the theme switch genuinely usable with the refreshed surfaces. */
+body[data-light=yes]{background:radial-gradient(ellipse at 0% 0%,#d7f3ee,transparent 42%),radial-gradient(ellipse at 100% 0%,#e2e9ff,transparent 38%),var(--bg);color:var(--text)}
+body[data-light=yes] header{background:#edf3f8e8;border-bottom-color:#d9e2ed}
+body[data-light=yes] .stat,body[data-light=yes] .tile,body[data-light=yes] .card,body[data-light=yes] .post,body[data-light=yes] .feature-card,body[data-light=yes] .subject{background:linear-gradient(145deg,#fff,#f4f7fb);border-color:#d9e2ed;box-shadow:0 8px 22px #263c5510}
+body[data-light=yes] .stat:after{background:#16a98112}
+body[data-light=yes] .field,body[data-light=yes] .feature-input{background:#fff;color:#142033;border-color:#cbd7e4}
+body[data-light=yes] .btn{background:#f0f4f8;color:#142033;border-color:#d4deea}
+body[data-light=yes] .primary{background:#0b9e78;color:#fff;border-color:#0b9e78}
+body[data-light=yes] .nav{background:#f5f8fcf2;border-top-color:#d8e1eb}
+body[data-light=yes] .nav button.active{background:#d9f8ed;color:#087b60}
+body[data-light=yes] .strict-card{background:linear-gradient(125deg,#d8f7eb,#e8f2fc);border-color:#9bdcc5;color:#14372f}
+body[data-light=yes] .strict-notice{color:#286454}
+body[data-light=yes] .note{background:#e6f7f1;color:#174a3d}
+body[data-light=yes] .formula{background:#edf7f5;color:#145342}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head><body><div class="wrap">
 <header><div class="brand">🚀 V RISE<small>LEARN • PRACTISE • RISE</small></div><button class="btn" id="theme">☼ Theme</button></header>
 <main id="home"><section class="hero" id="homeHero"><div class="hero-kicker"><span class="live-dot"></span> YOUR SPACE TO GROW</div><h1 id="welcome">Welcome, achiever! 👋</h1><p class="hero-copy">Small steps every day. Stronger concepts, better habits and a future you build yourself.</p><div class="hero-actions"><button class="btn hero-cta" data-page="subjects">Start learning <span>↗</span></button><button class="btn hero-secondary" data-page="planner">Plan my day</button></div><div class="hero-foot"><span>📚 Learn at your pace</span><span>🌱 Progress over perfection</span></div></section>
@@ -119,7 +210,7 @@ header{padding:10px 2px 20px}
 <section class="page" id="memory"><button class="btn back" data-home>← Home</button><h1>Mnemonics & memory tricks</h1><div class="card"><h3>Biology · Taxonomy</h3><div class="note"><b>King Philip Came Over For Good Soup</b><br>Kingdom → Phylum → Class → Order → Family → Genus → Species</div><h3>Physics · Visible spectrum</h3><div class="note"><b>ROY G. BIV</b><br>Red, Orange, Yellow, Green, Blue, Indigo, Violet.</div><h3>Maths · Trigonometry</h3><div class="note"><b>SOH-CAH-TOA</b><br>sin = opposite/hypotenuse; cos = adjacent/hypotenuse; tan = opposite/adjacent.</div><h3>Chemistry · Diatomic elements</h3><div class="note"><b>Have No Fear Of Ice Cold Beer</b><br>H₂, N₂, F₂, O₂, I₂, Cl₂, Br₂.</div><p class="muted">Memory aids support recall; understand the underlying concept too.</p></div></section>
 <section class="page" id="visuals"><button class="btn back" data-home>← Home</button><h1>Visual learning & memes</h1><div class="card"><h3>Newton's second law</h3><svg viewBox="0 0 320 130" role="img" aria-label="Force arrow pushing a block" style="width:100%"><rect x="55" y="42" width="85" height="60" rx="8" fill="#236c60" stroke="#8de8c8" stroke-width="2"/><text x="98" y="78" fill="white" text-anchor="middle">mass m</text><path d="M140 72H285m-15-12 15 12-15 12" stroke="#ffd27a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="formula">F = m × a</div><p class="muted">Net force equals mass multiplied by acceleration.</p></div><div class="card"><h3>Study memes 😄</h3><div class="meme">📚😎<strong>Me: just 10 minutes of revision.</strong><small class="muted">Three hours later: one more topic!</small></div><hr><div class="meme">🧠✨<strong>When the formula finally makes sense.</strong><small class="muted">A tiny academic victory.</small></div><hr><div class="meme">☕📖<strong>Plan: five chapters today.</strong><small class="muted">Reality: master chapter one properly.</small></div></div></section>
 <section class="page" id="timer"><button class="btn back" data-home>← Home</button><h1>Focus timer</h1><div class="card"><div class="clock" id="timerclock">00:00:00</div><div class="actions"><button class="btn primary" data-timer="start">Start</button><button class="btn" data-timer="pause">Pause</button><button class="btn" data-timer="reset">Reset</button></div><p class="muted">Try 25 minutes of focus followed by a 5-minute break.</p></div></section>
-<footer>ICGC Universe · Learn with curiosity. Grow with consistency.</footer></div>
+<footer>V RISE · Learn with curiosity. Grow with consistency.</footer></div>
 <nav class="nav"><button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="community"><b>◎</b>Social</button><button data-page="subjects"><b>▤</b>Study</button><button data-page="tests"><b>✓</b>Tests</button><button data-page="planner"><b>▣</b>Plan</button><button data-page="analytics"><b>◈</b>Stats</button></nav>
 <script>
 const KEY='icgc-universe-data-v1',day=()=>new Date().toISOString().slice(0,10);let data;try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch{data={}}if(data.day!==day()){data.day=day();data.seconds=0}data.seconds=data.seconds||0;data.tasks=Array.isArray(data.tasks)?data.tasks:[];data.tests=Array.isArray(data.tests)?data.tests:[];let started=0,tick=null,cls=11,track='jkbose',qcls=11,submitted=false,rcls=11,rtrack='jkbose';
@@ -166,7 +257,7 @@ document.getElementById('publishpost').onclick=()=>{let text=document.getElement
 [...readPosts(),...demoPosts].forEach(post=>{let card=document.createElement('article');card.className='post';let head=document.createElement('div');head.className='posthead';let av=document.createElement('div');av.className='avatar';av.textContent=post.avatar;let meta=document.createElement('div');meta.className='postmeta';let nm=document.createElement('b');nm.textContent=post.name;let sm=document.createElement('small');sm.textContent=post.tag;meta.append(nm,sm);head.append(av,meta);let body=document.createElement('div');body.className='postbody';body.textContent=post.text;let count=document.createElement('div');count.className='commentline';count.textContent=(post.likes||0)+' likes · '+(post.comments||[]).length+' comments';let actions=document.createElement('div');actions.className='postactions';let like=document.createElement('button');like.className='btn';like.textContent=post.liked?'💚 Liked':'♡ Like';like.onclick=()=>{if(post.id.startsWith('p')){let p=readPosts(),x=p.find(z=>z.id===post.id);if(x){x.liked=!x.liked;x.likes=Math.max(0,(x.likes||0)+(x.liked?1:-1));writePosts(p)}}else{post.liked=!post.liked;post.likes=Math.max(0,post.likes+(post.liked?1:-1))}renderFeed()};let comment=document.createElement('button');comment.className='btn';comment.textContent='💬 Comment';comment.onclick=()=>{let v=prompt('Write a kind, useful comment (max 200 characters):');if(!v||!v.trim())return;if(post.id.startsWith('p')){let p=readPosts(),x=p.find(z=>z.id===post.id);if(x){x.comments=x.comments||[];x.comments.push(v.trim().slice(0,200));writePosts(p)}}else post.comments.push(v.trim().slice(0,200));renderFeed()};actions.append(like,comment);card.append(head,body,count,actions);(post.comments||[]).slice(-3).forEach(c=>{let line=document.createElement('div');line.className='commentline';line.textContent='💬 '+c;card.append(line)});root.append(card)})}
 else if(feedTab==='groups'){root.innerHTML='<div class="post"><h2>👥 Student communities</h2><p class="muted">Explore topic spaces and use these prompts to start a study circle with classmates.</p><div class="post"><b>⚛️ Physics Circle</b><p>Concept explanations, numericals and formula revision.</p></div><div class="post"><b>🧪 Chemistry Corner</b><p>Reactions, mechanisms and problem-solving.</p></div><div class="post"><b>🧬 Biology Learners</b><p>Diagrams, terminology and NCERT revision.</p></div><div class="post"><b>📝 JKBOSE & NEET Preparation</b><p>Study plans, exam practice and doubt discussions.</p></div><p class="note">These are starter community spaces shown locally, not live group chats.</p></div>'}
 else if(feedTab==='profile'){root.innerHTML='<div class="post"><h2>👤 Student profile</h2><p class="muted">Your local profile settings</p><label>Display name</label><input class="field" id="profileName" maxlength="32" placeholder="Enter a display name"><button class="btn primary" id="saveProfile" style="margin-top:10px">Save profile</button><p id="profileMsg" class="muted"></p><p class="note">Avoid adding your phone number, home address, passwords or other private information. This profile is stored on this device only.</p></div>';let field=document.getElementById('profileName');field.value=localStorage.getItem('icgc-profile-name')||'';document.getElementById('saveProfile').onclick=()=>{localStorage.setItem('icgc-profile-name',field.value.trim().slice(0,32));document.getElementById('profileMsg').textContent='Saved on this device.'}}
-else{root.innerHTML='<div class="post"><h2>🔔 Activity</h2><p>Welcome to ICGC Universe. Your community activity will appear here as this app grows.</p><p class="note">Live notifications between students require a secure shared backend and are not enabled in this browser-only version.</p></div>'}}
+else{root.innerHTML='<div class="post"><h2>🔔 Activity</h2><p>Welcome to V RISE. Your community activity will appear here as this app grows.</p><p class="note">Live notifications between students require a secure shared backend and are not enabled in this browser-only version.</p></div>'}}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-feedtab]');if(b){feedTab=b.dataset.feedtab;renderFeed()}});
 
 
