@@ -781,7 +781,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){window.addEvent
   else if(k===3){const rate=2+(i%6);add('Chemistry','Chemical equilibrium','At equilibrium, forward rate is '+rate+' mol L⁻¹ s⁻¹. Reverse rate?', [String(rate*2),String(rate),'0',String(rate/2)],1,'At dynamic equilibrium, forward and reverse reaction rates are equal: '+rate+'.');}
   else{const m=2+(i%9);add('Chemistry','Stoichiometry','For 2H₂ + O₂ → 2H₂O, water formed from '+m+' mol H₂ with excess O₂?', [m+' mol',(2*m)+' mol',(m/2)+' mol',(m*3)+' mol'],0,'The H₂:H₂O coefficient ratio is 2:2 (1:1), so '+m+' mol H₂ forms '+m+' mol H₂O.');}
  }
- for(let i=0;i<400;i++){const k=i%6,n=2+(i%5);
+ for(let i=0;i<400;i++){const k=i%6,n=1+(i%4);
   if(k===0)add('Biology','Mendelian genetics','In a monohybrid cross Aa × Aa, what fraction is homozygous recessive?',['1/4','1/2','3/4','1'],0,'Genotypic ratio is 1 AA : 2 Aa : 1 aa. Homozygous recessive = 1/4.');
   else if(k===1)add('Biology','Cell biology','Principal site of aerobic ATP production in eukaryotic cells?',['Mitochondrion','Golgi apparatus','Lysosome','Ribosome'],0,'Mitochondria host the Krebs cycle and oxidative phosphorylation.');
   else if(k===2)add('Biology','Molecular genetics','If double-stranded DNA has '+(n*10)+'% adenine, thymine percentage is?',[n*10+'%',(100-n*10)/2+'%',(100-n*10)+'%',n*5+'%'],0,'Chargaff’s rule: A pairs with T, so A% = T% = '+(n*10)+'%.');
