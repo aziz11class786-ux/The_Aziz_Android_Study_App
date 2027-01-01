@@ -1,13 +1,17 @@
 {
-  "name": "V RISE",
+  "name": "V RISE — Student Learning App",
   "short_name": "V RISE",
-  "description": "V RISE — a student learning space for lectures, planning, revision and practice.",
+  "description": "Learn, practise, revise and rise with V RISE.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#10182b",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
+  "background_color": "#080f1d",
+  "theme_color": "#080f1d",
   "icons": [
     {
       "src": "./icon.svg",
