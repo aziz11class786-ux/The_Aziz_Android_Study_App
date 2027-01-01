@@ -204,6 +204,67 @@ body[data-light=yes] #nextQuote{background:#fff;color:#17354a;border-color:#c9d8
 .physics-tool-list{display:flex;flex-direction:column;gap:10px}
 @media(min-width:680px){#home .grid{display:flex;flex-direction:column;max-width:850px}#home .grid .tile{min-height:100px}.physics-tool-list{max-width:850px}}
 
+
+/* V RISE academy-style vertical home layout (mobile + desktop) */
+#home .grid{
+ display:flex!important;
+ flex-direction:column!important;
+ gap:12px!important;
+ width:100%;
+ max-width:900px;
+}
+#home .grid .tile{
+ width:100%;
+ min-height:94px;
+ display:grid;
+ grid-template-columns:54px minmax(0,1fr) 22px;
+ align-items:center;
+ justify-content:stretch;
+ gap:14px;
+ padding:15px 17px;
+ text-align:left;
+ border-radius:18px;
+ background:linear-gradient(105deg,#172d49 0%,#111f34 72%,#14243b 100%);
+ border:1px solid #304967;
+ box-shadow:0 8px 22px #0002;
+}
+#home .grid .tile:after{
+ content:"›";
+ grid-column:3;
+ grid-row:1;
+ justify-self:end;
+ color:#80edc7;
+ font-size:27px;
+ font-weight:500;
+}
+#home .grid .tile span{
+ grid-column:1;grid-row:1;
+ width:50px;height:50px;
+ display:grid;place-items:center;
+ border-radius:15px;
+ background:linear-gradient(145deg,#ffffff20,#ffffff08);
+ border:1px solid #ffffff18;
+ font-size:25px;
+}
+#home .grid .tile div{grid-column:2;grid-row:1;min-width:0}
+#home .grid .tile b{font-size:15px;font-weight:850;display:block}
+#home .grid .tile small{font-size:12px;line-height:1.45;display:block;margin-top:3px}
+#home .section{margin-top:30px}
+#home .pw-promo{margin:20px 0;padding:22px;border-radius:23px}
+#home #motivationCard{margin:18px 0 24px}
+#home .stats{max-width:900px}
+@media(hover:hover){#home .grid .tile:hover{transform:translateY(-2px);border-color:#68bda9;box-shadow:0 13px 28px #0004}}
+@media(max-width:380px){
+ #home .grid .tile{grid-template-columns:46px minmax(0,1fr) 18px;padding:13px;gap:11px}
+ #home .grid .tile span{width:44px;height:44px;font-size:22px}
+ #home .grid .tile b{font-size:14px}
+ #home .grid .tile small{font-size:11px}
+}
+@media(min-width:680px){
+ #home .grid{max-width:900px;gap:13px!important}
+ #home .grid .tile{min-height:102px;padding:17px 20px}
+}
+
 </style></head><body><div class="wrap">
 <header><div class="brand">🚀 V RISE<small>LEARN • PRACTISE • RISE</small></div><button class="btn" id="theme">☼ Theme</button></header>
 <main id="home"><section class="hero" id="homeHero"><div class="hero-kicker"><span class="live-dot"></span> YOUR SPACE TO GROW</div><h1 id="welcome">Welcome, achiever! 👋</h1><p class="hero-copy">Small steps every day. Stronger concepts, better habits and a future you build yourself.</p><div class="hero-actions"><button class="btn hero-cta" data-page="subjects">Start learning <span>↗</span></button><button class="btn hero-secondary" data-page="planner">Plan my day</button></div><div class="hero-foot"><span>📚 Learn at your pace</span><span>🌱 Progress over perfection</span></div></section>
