@@ -697,3 +697,23 @@ if('serviceWorker' in navigator && location.protocol==='https:'){window.addEvent
 })();
 
 </script></body></html>
+
+/* V RISE academy layout: stacked course-style sections on every screen */
+#home .grid{display:flex;flex-direction:column;gap:11px}
+#home .grid .tile{width:100%;min-height:88px;display:grid;grid-template-columns:48px minmax(0,1fr) 18px;align-items:center;gap:14px;padding:15px 17px;text-align:left}
+#home .grid .tile:after{content:"›";justify-self:end;color:#8fb5d3;font-size:27px;font-weight:500;line-height:1}
+#home .grid .tile span{margin:0}
+#home .grid .tile>div{min-width:0}
+#home .grid .tile b{font-size:15px}
+#home .grid .tile small{display:block;margin-top:3px;font-size:12px}
+#home .feature-grid{display:flex;flex-direction:column;gap:12px}
+#home .feature-grid>.feature-card{width:100%;padding:18px 19px}
+#home .strict-card{margin-top:20px}
+#home .pw-promo,#home #motivationCard{margin-top:16px}
+#home .pw-promo{border-radius:24px}
+#home .section{margin-top:28px}
+@media(min-width:680px){
+ #home .grid{max-width:850px}
+ #home .grid .tile{min-height:94px;padding:17px 20px}
+ #home .feature-grid{max-width:850px}
+}
