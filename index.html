@@ -1,1 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>THE AZIZ — Study Hub</title>
+<style>
+:root{--bg:#101522;--panel:#1c2a40;--panel2:#22334d;--text:#f7f9fc;--muted:#b9c5d5;--green:#00bd83;--line:#30415b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding:18px;max-width:1000px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 24px}header h2{margin:0;font-size:23px;letter-spacing:.5px}.tag{color:#9fead1;font-size:12px;border:1px solid #26775f;padding:7px 10px;border-radius:20px}
+.hero,.panel,.tile,.item,.testcard{background:var(--panel);border-radius:22px;padding:22px;margin-bottom:20px}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:12px 0 18px}.hero p{font-size:18px;line-height:1.5;margin:8px 0}
+h2.section{font-size:27px;margin:30px 0 18px}h3{margin:0 0 12px}.muted{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;border:1px solid transparent;transition:.15s}.tile:active,.tile:hover{border-color:#42617f;transform:translateY(-1px)}.emoji{font-size:38px;margin-bottom:12px}.tile strong{font-size:18px}
+button,select,input{font:inherit}button{background:var(--green);color:#fff;border:0;border-radius:13px;padding:12px 17px;font-weight:bold;cursor:pointer}button.secondary{background:#31445f}button.ghost{background:transparent;border:1px solid var(--line)}button:focus-visible,.tile:focus-visible{outline:3px solid #8de8c8;outline-offset:3px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.controls button.active{background:#087b5b}.item{padding:16px;margin:10px 0;border:1px solid var(--line)}.item p{margin:7px 0;color:var(--muted);line-height:1.45}.item a{color:#9fead1}
+.hidden{display:none!important}.back{margin-bottom:16px}.pill{display:inline-block;background:#2b405d;color:#cfe0f4;border-radius:20px;padding:5px 10px;font-size:12px;margin:3px}
+.note{background:#142036;border-left:4px solid var(--green);padding:14px;border-radius:10px;line-height:1.55;margin:12px 0}
+.question{padding:15px 0;border-bottom:1px solid var(--line)}.question label{display:block;padding:8px 0;color:#e3eaf3}.result{font-weight:bold;margin-top:14px;color:#9fead1}
+input[type=radio]{accent-color:var(--green);margin-right:8px}
+footer{text-align:center;color:#8291a5;font-size:12px;padding:24px 0}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:34px}.tile{min-height:160px}}
+</style>
+</head>
+<body>
+<header><h2>THE AZIZ</h2><span class="tag">YOUR STUDY HUB</span></header>
 
+<main id="home">
+<section class="hero">
+<h1>Welcome, Achiever! 👋</h1>
+<p>Your success starts with today's effort.</p>
+<p>🎯 Stay focused. Keep learning.</p>
+</section>
+<h2 class="section">Study Stopwatch</h2>
+<section class="panel" style="text-align:center">
+<div id="clock" style="font-size:clamp(38px,9vw,58px);font-variant-numeric:tabular-nums;margin:12px">00:00:00</div>
+<div class="controls" style="justify-content:center">
+<button onclick="startTimer()">START</button><button class="secondary" onclick="pauseTimer()">PAUSE</button><button class="secondary" onclick="resetTimer()">RESET</button>
+</div></section>
+<h2 class="section">Your Learning Zone</h2>
+<div class="grid">
+<div class="tile" tabindex="0" onclick="openSection('study')"><span class="emoji">📚</span><strong>Study Mode</strong></div>
+<div class="tile" tabindex="0" onclick="openSection('tests')"><span class="emoji">📝</span><strong>Daily Tests</strong></div>
+<div class="tile" tabindex="0" onclick="openSection('notes11')"><span class="emoji">📗</span><strong>Class 11 Notes</strong></div>
+<div class="tile" tabindex="0" onclick="openSection('notes12')"><span class="emoji">📘</span><strong>Class 12 Notes</strong></div>
+<div class="tile" tabindex="0" onclick="openSection('planner')"><span class="emoji">🗓️</span><strong>Study Planner</strong></div>
+<div class="tile" tabindex="0" onclick="openSection('progress')"><span class="emoji">🏆</span><strong>My Progress</strong></div>
+</div>
+</main>
+
+<section id="study" class="page hidden">
+<button class="ghost back" onclick="goHome()">← Home</button><h2 class="section">Study Mode</h2>
+<div class="panel"><p class="muted">Choose your class and study track.</p><div class="grid">
+<div class="tile" onclick="openSection('notes11')"><span class="emoji">📗</span><strong>Class 11</strong></div>
+<div class="tile" onclick="openSection('notes12')"><span class="emoji">📘</span><strong>Class 12</strong></div>
+</div></div>
+</section>
+
+<section id="notes11" class="page hidden">
+<button class="ghost back" onclick="goHome()">← Home</button><h2 class="section">Class 11 — Notes</h2>
+<p class="muted">Choose the syllabus track, then open a subject.</p>
+<div class="controls"><button id="11j" class="active" onclick="showTrack(11,'jkbose')">JKBOSE</button><button id="11n" class="secondary" onclick="showTrack(11,'neet')">NEET</button></div>
+<div id="11content"></div>
+</section>
+
+<section id="notes12" class="page hidden">
+<button class="ghost back" onclick="goHome()">← Home</button><h2 class="section">Class 12 — Notes</h2>
+<p class="muted">Choose the syllabus track, then open a subject.</p>
+<div class="controls"><button id="12j" class="active" onclick="showTrack(12,'jkbose')">JKBOSE</button><button id="12n" class="secondary" onclick="showTrack(12,'neet')">NEET</button></div>
+<div id="12content"></div>
+</section>
+
+<section id="tests" class="page hidden">
+<button class="ghost back" onclick="goHome()">← Home</button><h2 class="section">Test Series</h2>
+<p class="muted">Practice with the starter quizzes below. More chapter-wise tests can be added.</p>
+<div class="controls"><button id="t11" class="active" onclick="showTests(11)">Class 11</button><button id="t12" class="secondary" onclick="showTests(12)">Class 12</button></div>
+<div id="testcontent"></div>
+</section>
+
+<section id="planner" class="page hidden"><button class="ghost back" onclick="goHome()">← Home</button><h2 class="section">Study Planner</h2><div class="panel"><p>Plan today's study sessions:</p><input id="task" placeholder="Enter subject or chapter" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#101b2c;color:white"><div class="controls"><button onclick="addTask()">Add task</button></div><div id="tasks"></div></div></section>
+<section id="progress" class="page hidden"><button class="ghost back" onclick="goHome()">← Home</button><h2 class="section">My Progress</h2><div class="panel"><h3>Keep your streak alive! 🔥</h3><p class="muted">Use the stopwatch and complete practice tests to build a consistent routine.</p><p id="progressTime">Study time this session: 00:00:00</p><p id="testScore">Tests completed: 0</p></div></section>
+
+<footer>THE AZIZ • Learn every day, improve every day.</footer>
+<script>
+let seconds=0,interval=null,completed=0;
+function fmt(s){return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function drawClock(){document.getElementById('clock').textContent=fmt(seconds);let p=document.getElementById('progressTime');if(p)p.textContent='Study time this session: '+fmt(seconds)}
+function startTimer(){if(!interval)interval=setInterval(()=>{seconds++;drawClock()},1000)}
+function pauseTimer(){clearInterval(interval);interval=null}
+function resetTimer(){pauseTimer();seconds=0;drawClock()}
+function openSection(id){document.getElementById('home').classList.add('hidden');document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='notes11')showTrack(11,'jkbose');if(id==='notes12')showTrack(12,'jkbose');if(id==='tests')showTests(11);if(id==='progress'){document.getElementById('testScore').textContent='Tests completed: '+completed}}
+function goHome(){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('home').classList.remove('hidden')}
+const data={
+11:{jkbose:{Physics:['Physical World and Measurement','Kinematics','Laws of Motion','Work, Energy and Power','Motion of System of Particles','Gravitation','Properties of Matter','Thermodynamics','Kinetic Theory','Oscillations and Waves'],Chemistry:['Some Basic Concepts of Chemistry','Structure of Atom','Classification of Elements','Chemical Bonding','States of Matter','Thermodynamics','Equilibrium','Redox Reactions','Hydrogen','Organic Chemistry: Basic Principles'],Biology:['The Living World','Biological Classification','Plant Kingdom','Animal Kingdom','Morphology of Flowering Plants','Anatomy of Flowering Plants','Cell: The Unit of Life','Biomolecules','Cell Cycle','Plant Physiology','Human Physiology'],Mathematics:['Sets','Relations and Functions','Trigonometric Functions','Complex Numbers','Linear Inequalities','Permutations and Combinations','Binomial Theorem','Sequences and Series','Coordinate Geometry','Limits and Derivatives'],English:['Reading Skills','Writing Skills','Grammar','Literature']},
+neet:{Physics:['Units and Measurements','Motion in a Straight Line','Motion in a Plane','Laws of Motion','Work, Energy and Power','System of Particles and Rotational Motion','Gravitation','Thermodynamics','Oscillations','Waves'],Chemistry:['Basic Concepts','Atomic Structure','Periodic Table','Chemical Bonding','Thermodynamics','Equilibrium','Redox Reactions','Organic Chemistry Basics'],Biology:['Diversity in Living World','Structural Organisation','Cell Structure and Function','Plant Physiology','Human Physiology']}},
+12:{jkbose:{Physics:['Electric Charges and Fields','Electrostatic Potential','Current Electricity','Moving Charges and Magnetism','Magnetism and Matter','Electromagnetic Induction','Alternating Current','Electromagnetic Waves','Ray Optics','Wave Optics','Dual Nature','Atoms and Nuclei','Semiconductor Electronics'],Chemistry:['Solutions','Electrochemistry','Chemical Kinetics','d- and f-Block Elements','Coordination Compounds','Haloalkanes and Haloarenes','Alcohols, Phenols and Ethers','Aldehydes, Ketones and Carboxylic Acids','Amines','Biomolecules'],Biology:['Reproduction in Organisms','Sexual Reproduction in Flowering Plants','Human Reproduction','Reproductive Health','Principles of Inheritance','Molecular Basis of Inheritance','Evolution','Human Health and Disease','Microbes in Human Welfare','Biotechnology','Organisms and Populations','Ecosystem','Biodiversity'],Mathematics:['Relations and Functions','Inverse Trigonometric Functions','Matrices','Determinants','Continuity and Differentiability','Applications of Derivatives','Integrals','Differential Equations','Vectors','Three-Dimensional Geometry','Probability'],English:['Reading Skills','Writing Skills','Grammar','Literature']},
+neet:{Physics:['Electrostatics','Current Electricity','Magnetic Effects of Current','Electromagnetic Induction and AC','Electromagnetic Waves','Optics','Dual Nature of Matter','Atoms and Nuclei','Electronic Devices'],Chemistry:['Solutions','Electrochemistry','Chemical Kinetics','Coordination Compounds','d- and f-Block','Organic Compounds','Biomolecules'],Biology:['Reproduction','Genetics and Evolution','Biology and Human Welfare','Biotechnology','Ecology']}}
+};
+function showTrack(cls,track){let root=document.getElementById(cls+'content');document.getElementById(cls+'j').className=track==='jkbose'?'':'secondary';document.getElementById(cls+'n').className=track==='neet'?'':'secondary';root.innerHTML='';Object.entries(data[cls][track]).forEach(([subject,chapters])=>{let box=document.createElement('div');box.className='item';box.innerHTML='<h3>'+subject+'</h3><p>'+chapters.length+' chapter/topic headings</p><div class="chapters hidden"></div><button class="secondary" onclick="this.nextElementSibling.classList.toggle(\'hidden\')">Show chapters</button>';let list=box.querySelector('.chapters');chapters.forEach(ch=>{let d=document.createElement('p');d.textContent='• '+ch+' — Notes / revision material';list.appendChild(d)});root.appendChild(box)});let info=document.createElement('p');info.className='muted';info.textContent='These are topic-organiser headings, not full textbook notes. Add your own class notes or PDF links under each chapter as you prepare them.';root.appendChild(info)}
+const quizzes={11:[{q:'What is the SI unit of force?',o:['Joule','Newton','Watt','Pascal'],a:1},{q:'The basic unit of life is:',o:['Tissue','Organ','Cell','Nucleus'],a:2},{q:'The chemical symbol for sodium is:',o:['S','So','Na','N'],a:2}],12:[{q:'The SI unit of electric charge is:',o:['Ampere','Coulomb','Volt','Ohm'],a:1},{q:'DNA stands for:',o:['Deoxyribonucleic acid','Dinitrogen acid','Double nitrogen acid','Deoxyribose nucleic atom'],a:0},{q:'The derivative of x² with respect to x is:',o:['x','2x','x²','2'],a:1}]};
+function showTests(cls){document.getElementById('t11').className=cls===11?'':'secondary';document.getElementById('t12').className=cls===12?'':'secondary';let root=document.getElementById('testcontent');root.innerHTML='<div class="testcard"><h3>Class '+cls+' • Quick Practice Test</h3><p class="muted">3 starter questions • 1 mark each</p><form id="quiz"></form><button onclick="grade('+cls+');return false">Submit test</button><div id="result" class="result"></div></div>';let form=document.getElementById('quiz');quizzes[cls].forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML='<strong>'+(i+1)+'. '+q.q+'</strong>'+q.o.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'">'+o+'</label>').join('');form.appendChild(d)})}
+function grade(cls){let score=0;quizzes[cls].forEach((q,i)=>{let v=document.querySelector('input[name=q'+i+']:checked');if(v&&Number(v.value)===q.a)score++});document.getElementById('result').textContent='Your score: '+score+' / 3';completed++;document.getElementById('testScore').textContent='Tests completed: '+completed}
+function addTask(){let v=document.getElementById('task').value.trim();if(!v)return;let p=document.createElement('p');p.textContent='☐ '+v;document.getElementById('tasks').appendChild(p);document.getElementById('task').value=''}
+drawClock();
+</script>
+</body></html>
