@@ -10,9 +10,54 @@
 #riseTaskList .task{align-items:flex-start;flex-wrap:wrap}
 #riseTaskList .task label{min-width:120px}
 #riseCommand input:focus{outline:2px solid var(--green);outline-offset:1px}
+
+/* V RISE premium mobile-first home screen refresh */
+:root{--bg:#080f1d;--panel:#111d30;--panel2:#192943;--text:#f5f8ff;--muted:#a9b8ce;--line:#283c58;--green:#63e6b5;--blue:#8bc5ff}
+body{background:radial-gradient(ellipse at 8% 0%,#173d55 0,transparent 34%),radial-gradient(ellipse at 100% 22%,#222b58 0,transparent 30%),var(--bg);letter-spacing:.005em}
+.wrap{max-width:1120px;padding:16px 16px 104px}
+header{padding:10px 2px 20px}
+.brand{font-size:21px;letter-spacing:1.8px;display:flex;align-items:center;gap:8px}
+.brand small{font-size:9px;letter-spacing:2.4px;margin-top:2px}
+#theme{border-radius:30px;padding:9px 14px;background:#14243a}
+#homeHero{position:relative;overflow:hidden;border:1px solid #3b7180;border-radius:26px;padding:25px 21px;background:linear-gradient(125deg,#123f49 0%,#173a55 48%,#282b59 100%);box-shadow:0 18px 50px #0004}
+#homeHero:after{content:"✦";position:absolute;right:19px;top:13px;font-size:100px;line-height:1;color:#ffffff0b;pointer-events:none}
+.hero-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#b8f6e2;display:flex;align-items:center;gap:8px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#63e6b5;box-shadow:0 0 12px #63e6b5}
+#homeHero h1{font-size:clamp(29px,7vw,48px);max-width:620px;margin:17px 0 10px;letter-spacing:-1.3px}
+#homeHero .hero-copy{color:#d2e4f3;max-width:520px;font-size:15px;line-height:1.65;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}
+.hero-actions .btn{border-radius:13px;padding:12px 17px;font-weight:800}
+.hero-cta{background:#75efc2;color:#06261d;border-color:#75efc2}
+.hero-secondary{background:#ffffff12;border-color:#ffffff38;color:#fff}
+.hero-foot{display:flex;gap:15px;flex-wrap:wrap;border-top:1px solid #ffffff20;margin-top:22px;padding-top:14px;color:#d1e5ef;font-size:11px}
+.section{font-size:17px;letter-spacing:.1px;margin:25px 2px 11px}
+.stats{gap:10px}
+.stat{background:linear-gradient(145deg,#172943,#101c2f);border:1px solid #263d5b;border-radius:16px;padding:14px 12px;min-width:0}
+.stat b{font-size:24px;letter-spacing:-.5px;color:#f5fbff}
+.stat small{font-size:11px;line-height:1.35}
+.grid{gap:11px}
+.tile{position:relative;min-height:132px;border-radius:19px;padding:16px;background:linear-gradient(150deg,#172941,#101b2c);border:1px solid #2a405e;box-shadow:0 7px 18px #00000018;transition:transform .16s,border-color .16s,background .16s}
+.tile:active{transform:scale(.98)}
+.tile span{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#ffffff0d;font-size:24px}
+.tile b{font-size:14px;letter-spacing:.1px}
+.tile small{font-size:11px;line-height:1.4;margin-top:4px}
+.card{border-radius:19px;background:linear-gradient(150deg,#14243a,#101b2d);border-color:#2a405c;box-shadow:0 8px 22px #00000012}
+.feature-card{border-radius:18px;background:linear-gradient(145deg,#192d49,#111e32);border-color:#304966}
+.strict-card{border-radius:21px;box-shadow:0 12px 30px #0002}
+.btn{border-radius:12px;transition:filter .15s,transform .15s}
+.btn:active{transform:scale(.98)}
+.field,.feature-input{background:#0a1526;border-color:#344b68;border-radius:12px}
+.field:focus,.feature-input:focus{outline:2px solid #63e6b5;outline-offset:1px}
+.nav{background:#091322f5;backdrop-filter:blur(18px);border-top:1px solid #293e59;padding:8px 2px calc(8px + env(safe-area-inset-bottom))}
+.nav button{font-size:10px;min-width:52px;padding:3px 7px}
+.nav button b{font-size:20px;margin-bottom:2px}
+.nav button.active{color:#75efc2}
+.feedhero{border:1px solid #365b7c;background:linear-gradient(120deg,#15434d,#25365f);border-radius:20px}
+@media(min-width:680px){.wrap{padding:22px 24px 38px}#homeHero{padding:38px 36px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stats{max-width:620px}.tile{min-height:145px}.section{font-size:19px}}
+@media(max-width:380px){#homeHero{padding:21px 17px}.hero-foot{gap:8px}.stat{padding:11px 8px}.stat b{font-size:21px}.tile{min-height:120px}}
 </style></head><body><div class="wrap">
 <header><div class="brand">🚀 V RISE<small>LEARN • PRACTISE • RISE</small></div><button class="btn" id="theme">☼ Theme</button></header>
-<main id="home"><section class="hero"><small>YOUR PERSONAL LEARNING SPACE</small><h1 id="welcome">Welcome, achiever! 👋</h1><p>Build strong concepts, practise daily and make every study session count.</p></section>
+<main id="home"><section class="hero" id="homeHero"><div class="hero-kicker"><span class="live-dot"></span> YOUR SPACE TO GROW</div><h1 id="welcome">Welcome, achiever! 👋</h1><p class="hero-copy">Small steps every day. Stronger concepts, better habits and a future you build yourself.</p><div class="hero-actions"><button class="btn hero-cta" data-page="subjects">Start learning <span>↗</span></button><button class="btn hero-secondary" data-page="planner">Plan my day</button></div><div class="hero-foot"><span>📚 Learn at your pace</span><span>🌱 Progress over perfection</span></div></section>
 <h2 class="section">Your progress today</h2><div class="stats"><div class="stat"><b id="minutes">0m</b><small>Focus time</small></div><div class="stat"><b id="taskstat">0/0</b><small>Tasks done</small></div><div class="stat"><b id="teststat">0</b><small>Tests taken</small></div></div>
 <h2 class="section">Your learning zone</h2><div class="grid">
 <button class="tile" data-page="ai"><span>🤖</span><div><b>AI Lecture Studio</b><small>Generate lessons for every subject</small></div></button><button class="tile" data-page="community"><span>🌐</span><div><b>Student community</b><small>Social feed, posts and discussions</small></div></button><button class="tile" data-page="books"><span>📖</span><div><b>Books & resources</b><small>Official textbooks and study guides</small></div></button><button class="tile" data-page="revision"><span>✅</span><div><b>Chapter tracker</b><small>Track completed chapters</small></div></button><button class="tile" data-page="lectures"><span>▶️</span><div><b>Video learning</b><small>Find topic-wise lessons</small></div></button><button class="tile" data-page="papers"><span>📝</span><div><b>Exam papers</b><small>Board and practice resources</small></div></button><button class="tile" data-page="notes"><span>🗒️</span><div><b>Quick revision notes</b><small>Formulae and key facts</small></div></button><button class="tile" data-page="flashcards"><span>🃏</span><div><b>Flashcards</b><small>Active recall practice</small></div></button><button class="tile" data-page="subjects"><span>📚</span><div><b>Subjects & chapters</b><small>Class 11 and 12</small></div></button>
