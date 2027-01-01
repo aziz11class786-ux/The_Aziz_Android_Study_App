@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE AZIZ</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101522;
+ color:white;
+ padding:20px;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{color:#36d98b;font-size:25px;font-weight:bold}
+.subtitle{color:#aaa;font-size:13px}
+h2{margin-top:30px}
+.card{
+ background:#1d293b;
+ padding:20px;
+ border-radius:15px;
+ margin:15px 0;
+}
+button{
+ background:#16b978;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:9px;
+ font-weight:bold;
+ margin:5px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.tile{
+ background:#1d293b;
+ padding:20px 10px;
+ border-radius:14px;
+ text-align:center;
+}
+.tile span{font-size:27px}
+.tile h3{font-size:15px}
+#timer{font-size:35px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">THE AZIZ</div>
+  <div class="subtitle">LEARN • PRACTICE • ACHIEVE</div>
+ </div>
+ <div>⚙️</div>
+</header>
+
+<div class="card">
+ <h2>Welcome, Achiever! 👋</h2>
+ <p>Your success starts with today's effort.</p>
+ <p>🎯 Stay focused. Keep learning.</p>
+</div>
+
+<h2>Study Stopwatch</h2>
+<div class="card">
+ <div id="timer">00:00:00</div>
+ <div style="text-align:center">
+  <button onclick="startTimer()">START</button>
+  <button onclick="stopTimer()">PAUSE</button>
+  <button onclick="resetTimer()">RESET</button>
+ </div>
+</div>
+
+<h2>Your Learning Zone</h2>
+<div class="grid">
+ <div class="tile" onclick="alert('Study mode coming soon!')">
+  <span>📚</span><h3>Study Mode</h3>
+ </div>
+ <div class="tile" onclick="alert('Daily tests coming soon!')">
+  <span>📝</span><h3>Daily Tests</h3>
+ </div>
+ <div class="tile" onclick="alert('Notes coming soon!')">
+  <span>📒</span><h3>My Notes</h3>
+ </div>
+ <div class="tile" onclick="alert('Video lectures coming soon!')">
+  <span>🎥</span><h3>Video Lectures</h3>
+ </div>
+ <div class="tile" onclick="alert('Study planner coming soon!')">
+  <span>📅</span><h3>Study Planner</h3>
+ </div>
+ <div class="tile" onclick="alert('Progress tracking coming soon!')">
+  <span>🏆</span><h3>My Progress</h3>
+ </div>
+</div>
+
+<script>
+let seconds=0;
+let interval=null;
+
+function updateTimer(){
+ seconds++;
+ let h=String(Math.floor(seconds/3600)).padStart(2,'0');
+ let m=String(Math.floor(seconds%3600/60)).padStart(2,'0');
+ let s=String(seconds%60).padStart(2,'0');
+ document.getElementById('timer').textContent=h+':'+m+':'+s;
+}
+function startTimer(){
+ if(!interval) interval=setInterval(updateTimer,1000);
+}
+function stopTimer(){
+ clearInterval(interval);
+ interval=null;
+}
+function resetTimer(){
+ stopTimer();
+ seconds=0;
+ document.getElementById('timer').textContent='00:00:00';
+}
+</script>
+
+</body>
+</html>
