@@ -146,9 +146,32 @@ body[data-light=yes] .note{background:#e6f7f1;color:#174a3d}
 body[data-light=yes] .formula{background:#edf7f5;color:#145342}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* V RISE motivational home refresh */
+#homeHero{min-height:300px;padding:clamp(28px,6vw,52px);background:radial-gradient(circle at 85% 20%,#8fffe322 0 2px,transparent 3px),radial-gradient(circle at 92% 70%,#ffffff18 0 3px,transparent 4px),linear-gradient(125deg,#075b55 0%,#14516a 48%,#34336d 100%);border:1px solid #78d9c866;box-shadow:0 24px 70px #0006}
+#homeHero .hero-kicker{font-size:11px;letter-spacing:2.2px;color:#c7ffeb}
+#homeHero h1{max-width:720px;font-size:clamp(34px,8vw,58px);line-height:1.02;letter-spacing:-2px;text-wrap:balance}
+#homeHero .hero-copy{font-size:clamp(15px,2.4vw,18px);max-width:580px;line-height:1.7}
+#homeHero .hero-foot span{padding:6px 10px;border:1px solid #ffffff24;border-radius:30px;background:#ffffff0c}
+#homeHero .hero-cta{background:linear-gradient(110deg,#a5ffdb,#61e9bc);color:#073327}
+#motivationCard{position:relative;overflow:hidden;margin:17px 0 25px;padding:21px 20px;border-radius:23px;border:1px solid #6bbda65c;background:linear-gradient(120deg,#172e40,#1a3451 58%,#29325a);box-shadow:0 16px 38px #0003}
+#motivationCard:after{content:'“';position:absolute;right:14px;top:-34px;font-family:Georgia,serif;font-size:180px;line-height:1;color:#ffffff0b;pointer-events:none}
+#motivationCard .quote-label{font-size:10px;font-weight:900;letter-spacing:2px;color:#8ef0cb}
+#motivationQuote{position:relative;z-index:1;font-size:clamp(19px,4vw,25px);font-weight:800;line-height:1.35;letter-spacing:-.45px;margin:12px 0 8px;max-width:760px}
+#motivationAuthor{font-size:12px;color:#b9cde0}
+#nextQuote{position:relative;z-index:2;margin-top:13px;background:#ffffff12;border-color:#ffffff30;color:#f5fbff}
+#motivationCard .quote-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.home-welcome-line{font-size:12px;color:#b9e9dc;letter-spacing:1.5px;font-weight:800}
+@media(min-width:680px){#homeHero{min-height:330px}#motivationCard{padding:25px 28px}}
+body[data-light=yes] #motivationCard{background:linear-gradient(120deg,#e3f7f0,#e8f0ff);border-color:#b8d8d0}
+body[data-light=yes] #motivationQuote{color:#142c3c}
+body[data-light=yes] #motivationAuthor{color:#52677c}
+body[data-light=yes] #nextQuote{background:#fff;color:#17354a;border-color:#c9d8e5}
+
 </style></head><body><div class="wrap">
 <header><div class="brand">🚀 V RISE<small>LEARN • PRACTISE • RISE</small></div><button class="btn" id="theme">☼ Theme</button></header>
 <main id="home"><section class="hero" id="homeHero"><div class="hero-kicker"><span class="live-dot"></span> YOUR SPACE TO GROW</div><h1 id="welcome">Welcome, achiever! 👋</h1><p class="hero-copy">Small steps every day. Stronger concepts, better habits and a future you build yourself.</p><div class="hero-actions"><button class="btn hero-cta" data-page="subjects">Start learning <span>↗</span></button><button class="btn hero-secondary" data-page="planner">Plan my day</button></div><div class="hero-foot"><span>📚 Learn at your pace</span><span>🌱 Progress over perfection</span></div></section>
+<section id="motivationCard" aria-live="polite"><div class="quote-label">✦ YOUR DAILY SPARK · V RISE</div><blockquote id="motivationQuote">“The secret of getting ahead is getting started.”</blockquote><div class="quote-foot"><span id="motivationAuthor">— Mark Twain</span><button class="btn" id="nextQuote" type="button">Another quote ↗</button></div></section>
 <h2 class="section">Your progress today</h2><div class="stats"><div class="stat"><b id="minutes">0m</b><small>Focus time</small></div><div class="stat"><b id="taskstat">0/0</b><small>Tasks done</small></div><div class="stat"><b id="teststat">0</b><small>Tests taken</small></div></div>
 <h2 class="section">Your learning zone</h2><div class="grid">
 <button class="tile" data-page="ai"><span>🤖</span><div><b>AI Lecture Studio</b><small>Generate lessons for every subject</small></div></button><button class="tile" data-page="community"><span>🌐</span><div><b>Student community</b><small>Social feed, posts and discussions</small></div></button><button class="tile" data-page="books"><span>📖</span><div><b>Books & resources</b><small>Official textbooks and study guides</small></div></button><button class="tile" data-page="revision"><span>✅</span><div><b>Chapter tracker</b><small>Track completed chapters</small></div></button><button class="tile" data-page="lectures"><span>▶️</span><div><b>Video learning</b><small>Find topic-wise lessons</small></div></button><button class="tile" data-page="papers"><span>📝</span><div><b>Exam papers</b><small>Board and practice resources</small></div></button><button class="tile" data-page="notes"><span>🗒️</span><div><b>Quick revision notes</b><small>Formulae and key facts</small></div></button><button class="tile" data-page="flashcards"><span>🃏</span><div><b>Flashcards</b><small>Active recall practice</small></div></button><button class="tile" data-page="subjects"><span>📚</span><div><b>Subjects & chapters</b><small>Class 11 and 12</small></div></button>
@@ -266,6 +289,31 @@ const endpointField=document.getElementById('aiEndpoint');
 endpointField.value=localStorage.getItem(endpointKey)||'';
 document.getElementById('saveAiEndpoint').onclick=()=>{const v=endpointField.value.trim();try{const u=new URL(v);if(u.protocol!=='https:')throw Error();localStorage.setItem(endpointKey,u.href.replace(/\/$/,'').endsWith('/api/lesson')?u.href.replace(/\/$/,''):u.href.replace(/\/$/,'')+'/api/lesson');document.getElementById('endpointStatus').textContent='Server address saved on this device.'}catch{document.getElementById('endpointStatus').textContent='Enter a valid HTTPS server address.'}};
 document.getElementById('generateLesson').onclick=async()=>{const topic=document.getElementById('aiTopic').value.trim(),endpoint=localStorage.getItem(endpointKey);const status=document.getElementById('aiStatus'),out=document.getElementById('lessonOutput');if(!topic){status.textContent='Please enter a chapter or topic first.';return}if(!endpoint){status.textContent='Connect the secure AI server address first. Follow the setup guide in the repository.';return}status.textContent='Creating your lesson…';out.textContent='Please wait while the AI teacher prepares your lecture.';const payload={classLevel:document.getElementById('aiClass').value,subject:document.getElementById('aiSubject').value,topic,language:document.getElementById('aiLanguage').value,goal:document.getElementById('aiLevel').value};try{const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await res.json();if(!res.ok)throw Error(data.error||'The AI server returned an error.');const content=String(data.lesson||'').trim();if(!content)throw Error('The server returned an empty lesson.');out.replaceChildren();const title=document.createElement('h2');title.textContent=payload.subject+' · '+topic;const body=document.createElement('div');body.style.whiteSpace='pre-wrap';body.textContent=content;out.append(title,body);status.textContent='Lesson generated. Read it, take notes and try the self-test.'}catch(err){status.textContent='Could not generate the lecture: '+err.message;out.textContent='Check that the server is deployed, its API key is configured, and its allowed website address matches this app.'}};
+
+/* Daily inspiration: a fresh quote each day, with a shuffle button. */
+(()=>{
+ const quotes=[
+  ['Great things are done by a series of small things brought together.','— Vincent van Gogh'],
+  ['It always seems impossible until it is done.','— Nelson Mandela'],
+  ['The secret of getting ahead is getting started.','— Mark Twain'],
+  ['Success is the sum of small efforts, repeated day in and day out.','— Robert Collier'],
+  ['Believe you can and you are halfway there.','— Theodore Roosevelt'],
+  ['You do not have to be perfect to make progress.','— V RISE'],
+  ['Your future is created by what you do today, not tomorrow.','— Robert Kiyosaki'],
+  ['Dreams do not work unless you do.','— John C. Maxwell'],
+  ['A little progress each day adds up to big results.','— V RISE'],
+  ['Difficult roads often lead to beautiful destinations.','— V RISE'],
+  ['The expert in anything was once a beginner.','— Helen Hayes'],
+  ['Study not to know more, but to understand better.','— V RISE']
+ ];
+ const quote=document.getElementById('motivationQuote'),author=document.getElementById('motivationAuthor'),button=document.getElementById('nextQuote');
+ if(!quote||!author||!button)return;
+ let index=Math.floor(Date.now()/86400000)%quotes.length;
+ const show=()=>{quote.textContent='“'+quotes[index][0]+'”';author.textContent=quotes[index][1]};
+ button.addEventListener('click',()=>{index=(index+1+Math.floor(Math.random()*(quotes.length-1)))%quotes.length;show()});
+ show();
+})();
+
 document.getElementById('welcome').textContent=(new Date().getHours()<12?'Good morning':new Date().getHours()<17?'Good afternoon':'Good evening')+', achiever 👋';homeStats();renderTasks();window.addEventListener('pagehide',()=>{if(started){data.seconds+=Math.floor((Date.now()-started)/1000);started=0;save()}});
 if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 
