@@ -366,8 +366,34 @@ header{display:flex;align-items:center}
  #home .grid .tile span{width:42px;height:42px;font-size:21px}
 }
 
+
+/* V RISE installable app polish */
+.install-app-btn{display:none;background:linear-gradient(120deg,#35d5a0,#7bb7ff);color:#06251b;border:0;border-radius:12px;padding:10px 14px;font-weight:800}
+.install-app-btn.visible{display:inline-flex;align-items:center;gap:7px}
+#installHint{font-size:12px;color:var(--muted);margin:8px 0}
+
+/* V RISE academy layout: stacked course-style sections on every screen */
+#home .grid{display:flex;flex-direction:column;gap:11px}
+#home .grid .tile{width:100%;min-height:88px;display:grid;grid-template-columns:48px minmax(0,1fr) 18px;align-items:center;gap:14px;padding:15px 17px;text-align:left}
+#home .grid .tile:after{content:"›";justify-self:end;color:#8fb5d3;font-size:27px;font-weight:500;line-height:1}
+#home .grid .tile span{margin:0}
+#home .grid .tile>div{min-width:0}
+#home .grid .tile b{font-size:15px}
+#home .grid .tile small{display:block;margin-top:3px;font-size:12px}
+#home .feature-grid{display:flex;flex-direction:column;gap:12px}
+#home .feature-grid>.feature-card{width:100%;padding:18px 19px}
+#home .strict-card{margin-top:20px}
+#home .pw-promo,#home #motivationCard{margin-top:16px}
+#home .pw-promo{border-radius:24px}
+#home .section{margin-top:28px}
+@media(min-width:680px){
+ #home .grid{max-width:850px}
+ #home .grid .tile{min-height:94px;padding:17px 20px}
+ #home .feature-grid{max-width:850px}
+}
+
 </style></head><body><div class="wrap">
-<header><div class="brand">🚀 V RISE<small>LEARN • PRACTISE • RISE</small></div><button class="btn" id="theme">☼ Theme</button></header>
+<header><div class="brand">🚀 V RISE<small>LEARN • PRACTISE • RISE</small></div><div style="display:flex;gap:8px;align-items:center"><button class="install-app-btn" id="installApp" type="button">⬇ Install app</button><button class="btn" id="theme">☼ Theme</button></div></header>
 <main id="home"><section class="hero" id="homeHero"><div class="hero-kicker"><span class="live-dot"></span> YOUR SPACE TO GROW</div><h1 id="welcome">Welcome, achiever! 👋</h1><p class="hero-copy">Small steps every day. Stronger concepts, better habits and a future you build yourself.</p><div class="hero-actions"><button class="btn hero-cta" data-page="subjects">Start learning <span>↗</span></button><button class="btn hero-secondary" data-page="planner">Plan my day</button></div><div class="hero-foot"><span>📚 Learn at your pace</span><span>🌱 Progress over perfection</span></div></section>
 <section class="pw-promo" aria-label="V RISE Academy"><div class="pw-kicker">V RISE ACADEMY · YOUR CLASSROOM</div><h2>One platform. Every step of your preparation.</h2><p>Explore structured courses, chapter learning, practice and revision in one place.</p><div class="pw-actions"><button class="btn pw-primary" data-page="academy">Explore courses ↗</button><button class="btn" data-page="subjects">Open syllabus</button></div><div class="pw-subjects"><span>⚛️ Physics</span><span>🧪 Chemistry</span><span>📐 Mathematics</span><span>🧬 Biology</span></div></section>
 <section id="motivationCard" aria-live="polite"><div class="quote-label">✦ YOUR DAILY SPARK · V RISE</div><blockquote id="motivationQuote">“The secret of getting ahead is getting started.”</blockquote><div class="quote-foot"><span id="motivationAuthor">— Mark Twain</span><button class="btn" id="nextQuote" type="button">Another quote ↗</button></div></section>
@@ -696,24 +722,28 @@ if('serviceWorker' in navigator && location.protocol==='https:'){window.addEvent
  });
 })();
 
-</script></body></html>
 
-/* V RISE academy layout: stacked course-style sections on every screen */
-#home .grid{display:flex;flex-direction:column;gap:11px}
-#home .grid .tile{width:100%;min-height:88px;display:grid;grid-template-columns:48px minmax(0,1fr) 18px;align-items:center;gap:14px;padding:15px 17px;text-align:left}
-#home .grid .tile:after{content:"›";justify-self:end;color:#8fb5d3;font-size:27px;font-weight:500;line-height:1}
-#home .grid .tile span{margin:0}
-#home .grid .tile>div{min-width:0}
-#home .grid .tile b{font-size:15px}
-#home .grid .tile small{display:block;margin-top:3px;font-size:12px}
-#home .feature-grid{display:flex;flex-direction:column;gap:12px}
-#home .feature-grid>.feature-card{width:100%;padding:18px 19px}
-#home .strict-card{margin-top:20px}
-#home .pw-promo,#home #motivationCard{margin-top:16px}
-#home .pw-promo{border-radius:24px}
-#home .section{margin-top:28px}
-@media(min-width:680px){
- #home .grid{max-width:850px}
- #home .grid .tile{min-height:94px;padding:17px 20px}
- #home .feature-grid{max-width:850px}
-}
+/* Android install prompt and service worker registration */
+(()=>{
+ let deferredPrompt=null;
+ const installButton=document.getElementById('installApp');
+ const hint=document.createElement('p');hint.id='installHint';hint.textContent='V RISE can be installed from your browser menu: Add to Home screen.';
+ const header=document.querySelector('header');
+ if(header)header.insertAdjacentElement('afterend',hint);
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(isStandalone)hint.textContent='V RISE is installed on this device.';
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();deferredPrompt=event;
+  if(installButton)installButton.classList.add('visible');
+  hint.textContent='Install V RISE for a full-screen app experience.';
+ });
+ if(installButton)installButton.addEventListener('click',async()=>{
+  if(!deferredPrompt){hint.textContent='Open Chrome menu ⋮ → Add to Home screen → Install.';return;}
+  deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installButton.classList.remove('visible');
+ });
+ window.addEventListener('appinstalled',()=>{hint.textContent='V RISE installed successfully. Welcome!';if(installButton)installButton.classList.remove('visible');});
+ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{hint.textContent='App is available online; offline setup could not start in this browser.';}));
+ }
+})();
+</script></body></html>
