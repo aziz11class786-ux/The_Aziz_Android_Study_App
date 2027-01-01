@@ -1,7 +1,7 @@
 {
-  "name": "ICGC Universe",
-  "short_name": "ICGC",
-  "description": "A student learning space for study planning, revision and practice.",
+  "name": "V RISE",
+  "short_name": "V RISE",
+  "description": "V RISE — a student learning space for lectures, planning, revision and practice.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -16,4 +16,4 @@
       "purpose": "any maskable"
     }
   ]
-}
+}\n
