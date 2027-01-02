@@ -1,7 +1,7 @@
 {
-  "name": "V RISE — Student Learning App",
+  "name": "V RISE",
   "short_name": "V RISE",
-  "description": "Learn, practise, revise and rise with V RISE.",
+  "description": "V RISE — Student Learning App. Created by Umar Aziz.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
